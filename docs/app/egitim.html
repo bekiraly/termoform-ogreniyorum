@@ -55,6 +55,15 @@ h2{font-size:clamp(24px,3vw,34px)}
 .box.err{background:var(--panel);border-left:3px solid var(--bad)}.box.err b{color:#ffb3a9}
 .box.hmi{background:var(--panel);border-left:3px solid var(--value)}.box.hmi b{color:var(--value)}
 .box.q{background:#2a2412;border:1px dashed var(--warn)}.box.q b{color:var(--warn)}
+.sim{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border-radius:10px;background:linear-gradient(100deg,#f2a531,#f8c96b);color:#1b1306;text-decoration:none;min-height:56px;box-shadow:0 6px 20px rgba(242,165,49,.28);animation:glow 2.4s ease-in-out infinite}
+.sim b{display:block;font-family:var(--f-disp);font-size:16px;letter-spacing:.03em}
+.sim small{display:block;font-size:13px;opacity:.85}
+.sim .play{width:34px;height:34px;border-radius:50%;background:#1b1306;flex:none;position:relative}
+.sim .play::after{content:"";position:absolute;left:13px;top:10px;border-left:12px solid #f2a531;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sim .go{margin-left:auto;font-family:var(--f-disp);font-size:26px;font-weight:700}
+.sim:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes glow{50%{box-shadow:0 6px 28px rgba(242,165,49,.55)}}
+@media (prefers-reduced-motion:reduce){.sim{animation:none}}
 .fn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
 .fn h3{margin:0 0 4px;font-family:var(--f-disp);font-size:16px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
 .fn h3 i{width:12px;height:12px;border-radius:3px;flex:none}
@@ -188,7 +197,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
 <section class="slide" data-t="Levha eni hesabı"><div class="in">
   <div class="fig"><svg id="cv" viewBox="0 0 600 330" role="img" aria-label="Levha, zincir kızağı ve kalıbın üstten görünüşü, ölçüleriyle"></svg><div class="cap">Üstten görünüş, ölçeksiz. Değerleri değiştir, çizim ve sonuç anında güncellenir.</div></div>
   <div class="txt"><div class="no">ADIM 2 · HESAP</div><h2>Levha eni = kalıp + 10 + 30 mm</h2>
-    <p>Kalıp ile zincir kızağı arasında her yanda <b>5 mm</b> boşluk kalır. Levha her iki zincir koluna <b>15 mm</b> girer.</p>
+    <p>Kalıp ile zincir kızağı arasında her yanda <b>5 mm</b> boşluk kalır. Levha her iki zincir koluna <b>15 mm</b> girer (sağ 15, sol 15). 10 mm'nin altında levha zincirden çıkabilir.</p>
     <p>Bu değer <b>giriş gergi</b> alanına girilir ve hep sabit kalır. Levha ısındıktan sonra orta ve çıkış gergiye birkaç mm gergi verilebilir.</p>
     <div class="calc">
       <div class="field"><label for="m">KALIP ENİ (mm)</label><div class="step"><button type="button" data-d="m:-5" aria-label="5 azalt">−</button><input id="m" type="number" inputmode="numeric" value="600"><button type="button" data-d="m:5" aria-label="5 artır">+</button></div></div>
@@ -221,7 +230,8 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
   <div class="txt"><div class="no">ADIM 3 · ŞEKİLLENDİRME</div><h2>Alt kalıbı 0 noktasına, üst kalıbı baskıya ayarla</h2>
     <ol><li>Alt kalıbı yükseklik ayarından levhanın geçeceği güzergâha (0 noktası) çıkar.</li>
     <li>Üst kalıbı indir. Baskı fazlaysa üst kalıbı yükseklik ayarından yukarı al. Buna <b>baskı ayarı</b> denir.</li></ol>
-    <p>Metreyle teyit edilebilir ama ölçüler makineden makineye değişir. Bu yüzden baskı mekanik olarak, kalıp kapalıyken kontrol edilir.</p>
+    <div class="box do"><b>BASKI NASIL ANLAŞILIR</b>Tonaj sensörü varsa ekranda tonaj izlenerek ayarlanır. Sensör yoksa kalıp hava kaçırmayana kadar baskı adım adım artırılır.</div>
+    <div class="box err"><b>FAZLA BASKI</b>Makine aşırı baskı alarmı verir. Üst kalıbı yükseklik ayarından biraz yukarı al.</div>
     <div class="box hmi"><b>HMI'DE</b>Şekillendirme motor ayar sayfası: üst ve alt yükseklik "İstenen poz. (mm)", ok butonlarıyla 0.10 mm adım.</div>
   </div>
 </div></section>
@@ -241,7 +251,9 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <text x="300" y="40" class="s" text-anchor="middle">üstte sıcak bıçak (100–150 °C), altta sabit soğuk çelik</text>
   </svg><div class="cap">Yandan görünüş. Alt blok sabittir, yükseklik ayarı yoktur; yukarı kalkınca levha güzergâhında durur.</div></div>
   <div class="txt"><div class="no">ADIM 4 · KESME</div><h2>Kesme bloğu: alt sabit, bıçak çeliği karşılamalı</h2>
-    <p>Kesmede alt blok her zaman sabittir, yükseklik ayarı yoktur; kalktığında levha güzergâhında (0 noktası) durur. Kesme baskısını kaba olarak ayarla.</p><p>İnce ayar şekillenmiş ürün gelince yapılır: istasyon en yakın hatveye çekilir, alt kalıp ürüne oturtulur, üst bıçak kılavuzla ayarlanır (adım 10).</p>
+    <p>Kesmede alt blok her zaman sabittir, yükseklik ayarı yoktur; kalktığında levha güzergâhında (0 noktası) durur. </p>
+    <ol><li>Bir gözün üstüne A4 kâğıt koy, iki bloğu kapat ve kâğıt kesilene kadar baskı ver.</li><li>Sonra üründe dene: tüm gözler kesene kadar baskıyı adım adım artır.</li></ol>
+    <p>Baskı fazlaysa makine aşırı baskı alarmı verir.</p><p>İnce ayar şekillenmiş ürün gelince yapılır: istasyon en yakın hatveye çekilir, alt kalıp ürüne oturtulur, üst bıçak kılavuzla ayarlanır (adım 10).</p>
     <div class="box do"><b>DOĞRU</b>Üstteki sıcak bıçak ile alttaki soğuk çelik birbirine temas eder. Bıçak boşa düşmez.</div>
     <div class="box err"><b>SIK HATA</b>Tek bir gözün kesmemesi. O noktada çeliğin altına A4 kâğıt konularak lokal baskı verilir.</div>
   </div>
@@ -265,20 +277,18 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
 
 <!-- 7 ISI -->
 <section class="slide" data-t="Isıları kaba ayarla"><div class="in">
-  <div class="fig"><svg viewBox="0 0 600 300" role="img" aria-label="Üst ve alt ısıtıcı bölgeleri">
-    <text x="30" y="34" class="h" fill="#8ea3ae">ÜST TAVA</text>
-    <g id="zn"><rect x="30" y="44" width="540" height="18" rx="3" fill="#3a221b"/><rect x="30" y="44" width="380" height="18" rx="3" fill="#e2453a"/></g>
-    <use href="#zn" y="24"/><use href="#zn" y="48"/><use href="#zn" y="72"/>
-    <line x1="20" y1="160" x2="580" y2="160" stroke="#e2453a" stroke-width="4"/><text x="300" y="152" class="s" text-anchor="middle">levha</text>
-    <text x="30" y="198" class="h" fill="#8ea3ae">ALT TAVA</text>
-    <use href="#zn" y="164"/><use href="#zn" y="188"/>
-    <text x="300" y="286" class="s" text-anchor="middle">her şerit bir ısıtıcı bölgesi · hepsi birlikte offset ile ± kaydırılabilir</text>
-  </svg><div class="cap">Şematik. Bölge sayısı makineye göre değişir (ekranda örnek: 8 + 3 bölge).</div></div>
+  <div class="fig"><svg viewBox="0 0 600 260" role="img" aria-label="Levha üst ve alt ısıtıcı tavaları arasından geçer">
+    <rect x="60" y="40" width="480" height="50" rx="4" fill="#3a221b" stroke="#f2a531"/><path d="M80 65 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12" fill="none" stroke="#f2a531" stroke-width="1.6"/>
+    <rect x="60" y="170" width="480" height="50" rx="4" fill="#3a221b" stroke="#f2a531"/><path d="M80 195 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12 l10 -12 l10 24 l10 -12" fill="none" stroke="#f2a531" stroke-width="1.6"/>
+    <path d="M20 130 H60 Q300 152 540 130 H580" fill="none" stroke="#e2453a" stroke-width="4"/>
+    <g class="h" fill="#8ea3ae"><text x="60" y="30">ÜST TAVA</text><text x="60" y="246">ALT TAVA</text></g>
+    <line x1="420" y1="20" x2="540" y2="20" stroke="#8fd8e6" stroke-width="2" marker-end="url(#ar)"/><text x="414" y="25" class="s" text-anchor="end">akış</text>
+  </svg><div class="cap">Yandan görünüş, şematik. Isıtıcı bölgelerinin sayısı ve yeri makineden makineye değişir.</div></div>
   <div class="txt"><div class="no">ADIM 6 · ISI</div><h2>Isıları kaba olarak ayarla</h2>
     <p>Üst ve alt tava ısıtıcılarını açıp bölge sıcaklıklarını kaba olarak gir. İnce ayar levha verildikten sonra bombeye bakılarak yapılır (adım 8).</p>
     <div class="box do"><b>HANGİ DEĞERLE BAŞLANIR</b>Aynı makine devrindeki (cycle) önceki reçetelerden faydalan. Reçete yoksa 20–30 cycle'da 200 °C'den başla, 10 °C artırarak dene ve levhanın sarkmasını izle.</div>
     <div class="box hmi"><b>HMI'DE</b>Isıtıcı sayfası: üst/alt tava aç-kapa, bölge set değerleri, toplu offset (+ / −).</div>
-    <div class="box q"><b>TEYİT EDİLECEK</b>Bölgeler levhanın hangi bölümünü ısıtıyor ve bombe eşit değilse hangisiyle düzeltiliyor?</div>
+    
   </div>
 </div></section>
 
@@ -289,7 +299,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <ul><li>Makineyi levha vermeden çalıştır. Sadece şekillendirme bloğu aktif olsun. Form havası, vakum, geri üfleme ve tampon ayarını kaba yap (içten üst tampon ya da dıştan pistonlu pot çember).</li>
     <li>Zincir çekerken kalıp hareketini izle. Önce kalıp açılır, sonra zincir çeker. Zincir erken ya da geç çekmemeli. Tüm süreler periyoda sığmalı.</li></ul>
     <div class="box err"><b>SIK HATA</b>Zincir kalıp kapalıyken çekerse "zincir ve kalıp çakışması" olur. Hava ya da vakum periyodu aşarsa "işlem süresi periyodu aşıyor" alarmı gelir.</div>
-    <p class="src">Ayrıntılı alıştırma uygulamanın çevrim sayfasında.</p>
+    <a class="sim" href="index.html"><span class="play" aria-hidden="true"></span><span><b>Simülasyonda dene: çevrim ayarları</b><small>Kalıp, zincir ve hava zamanlamasını kendin ayarla</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
@@ -313,7 +323,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <div class="fn"><h3><i style="background:#c79bf2"></i>Üst tampon (plug)</h3><p><b>Ne yapar</b>Kalıp kapanınca aşağı iner, levhayı mekanik olarak gözün içine iter ve ön gerdirir.</p><p><b>Amaç</b>Malzemeyi tabana ve köşelere taşımak. Tampon, vakum ve form havasından önce ürünün tabanına ulaşmalı.</p><p class="bad"><b>Yanlışsa</b>Geç ya da kapalı: üst bölge kalın, taban ve köşeler ince.</p></div>
     <div class="fn"><h3><i style="background:#8fd8e6"></i>Vakum</h3><p><b>Ne yapar</b>Kalıbın altındaki deliklerden, levha ile kalıp arasındaki havayı emer.</p><p><b>Amaç</b>Levhayı alttan kalıp yüzeyine çekmek, arada hava kalmasını önlemek.</p><p class="bad"><b>Yanlışsa</b>Kalıp kapanmadan başlarsa ses, gerilmiş levha ve katlanma. Süre periyodu aşarsa "işlem süresi periyodu aşıyor" alarmı.</p></div>
     <div class="fn"><h3><i style="background:#f2c94c"></i>Form havası</h3><p><b>Ne yapar</b>Üst kutuya basınçlı hava verir, levhayı üstten kalıba bastırır.</p><p><b>Amaç</b>Vakumun tek başına veremeyeceği kuvvetle köşeleri ve detayları netleştirmek; levhayı soğuk kalıba yapışık tutup soğutmak.</p><p class="bad"><b>Yanlışsa</b>Erken: ses, katlanma. Kısa: ürün soğumadan bırakılır, şekil bozulur. Uzun: periyot aşılır.</p></div>
-    <div class="box q"><b>TEYİT EDİLECEK</b>Form havası ve vakum süresi seçilirken başka bir kural var mı (örneğin soğuma için en az süre)?</div>
+    <a class="sim" href="index.html"><span class="play" aria-hidden="true"></span><span><b>Form havasını okudun, simülasyonda dene</b><small>Tampon, vakum ve form havası zamanlaması</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
@@ -334,7 +344,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <div class="fn"><h3><i style="background:#8fd8e6"></i>Geri üfleme</h3><p><b>Ne yapar</b>Kalıp açılırken vakum deliklerinden ters yönde hava verir.</p><p><b>Amaç</b>Soğumuş ürünü kalıp yüzeyinden ayırmak. Kalıp açılmaya başladığında çalışmalı.</p><p class="bad"><b>Yanlışsa</b>Çok erken: ürün soğumadan kalıptan çıkar, taban ve duvar buruşur. Kalıp kapanırken hâlâ açıksa: levha soğur, çeker ve ikiye katlanır. Geç ya da yok: ürün kalıpta kalır ve sürüklenir (çekme).</p></div>
     <div class="fn"><h3><i style="background:#5fcf8f"></i>Alt tampon / pot çember</h3><p><b>Ne yapar</b>Ürünü alttan iterek kalıptan çıkarır. İçten tampon ya da dıştan pistonlu pot çember olarak yapılır.</p><p><b>Amaç</b>Sadece ürünü dışarı itmek. Levhayı sıkmaz; levha yalnızca üst ve alt kalıbın birleştiği yerde tutulur.</p></div>
     <div class="fn"><h3><i style="background:#f2a531"></i>Zincir</h3><p><b>Ne yapar</b>Kalıp açıldıktan sonra levhayı bir hatve ileri çeker. Süresi otomatik hesaplanır.</p><p class="bad"><b>Yanlışsa</b>Kalıp kapalıyken çekerse "zincir ve kalıp çakışması".</p></div>
-    <p class="src">Sıra ve süreler adım 7'deki periyot çizelgesinde. Alıştırma uygulamanın çevrim sayfasında.</p>
+    <p class="src">Sıra ve süreler adım 7'deki periyot çizelgesinde.</p><a class="sim" href="index.html"><span class="play" aria-hidden="true"></span><span><b>Simülasyonda dene: geri üfleme ve zincir</b><small>Erken ve geç ayarın sonucunu gör</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
@@ -354,9 +364,9 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <p>Levhayı ver, makineyi şekillendirme bloğu kapalıyken çalıştır ve levhanın ısısına bak. Levha çok hafif sarkmalı: ne çok soğuk ne çok sıcak.</p>
     <div class="box err"><b>DİKKAT</b>Levha soğukken şekillendirme bloğunu açma. Kalıp zarar görebilir, kırılan levha parçaları kalıbın içinde kalır.</div>
     <ul><li><b>PET:</b> hafif bombe yeterli.</li><li><b>PP:</b> daha fazla ısı kullanıldığı için daha fazla bombe verir. PP'nin form sıcaklık aralığı dardır (yaklaşık 15 °C, PET'te 30 °C).</li></ul>
-    <p>Bombe miktarı levha kalınlığına ve hammaddeye göre değişir.</p>
+    <p>Bombe miktarı ürün ve levha kalınlığına, hammaddeye göre değişir.</p>
     <p class="src">PP bilgisi: <a href="https://www.plasticstoday.com/packaging/thermoforming-primer-the-secret-to-clear-pp-packaging">PlasticsToday</a>.</p>
-    <div class="box q"><b>TEYİT EDİLECEK</b>PET 0.26 mm için "hafif bombe" yaklaşık kaç mm?</div>
+    
   </div>
 </div></section>
 
@@ -371,7 +381,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
   </svg><div class="cap">Ürün kesiti. Kalın çizgi kalın et demektir.</div></div>
   <div class="txt"><div class="no">ADIM 9 · ŞEKİL</div><h2>Şekillendirmeyi tam aç, ürünü gözle</h2>
     <p>Levha doğru ısıya gelince şekillendirme bloğunu aktif et. Form havası, vakum ve tampon aktif halde çalıştır. Bir süre çalıştırıp şekli gözle. Bozukluk varsa birkaç döngü çalıştır, durdur ve düzelt.</p>
-    <table class="k"><tr><td>Tampon geç ya da kapalı</td><td>üst kalın, taban ince</td></tr><tr><td>Kalıp kapanmadan hava / vakum</td><td>ses, katlanma</td></tr><tr><td>Geri üfleme çok erken</td><td>taban buruşur</td></tr><tr><td>Geri üfleme geç</td><td>ürün kalıpta kalır</td></tr></table>
+    <table class="k"><tr><td>Tampon geç ya da kapalı</td><td>üst kalın, taban ince</td></tr><tr><td>Kalıp kapanmadan hava / vakum</td><td>ses, katlanma</td></tr><tr><td>Geri üfleme çok erken</td><td>taban buruşur</td></tr><tr><td>Geri üfleme geç</td><td>ürün kalıpta kalır</td></tr></table><a class="sim" href="index.html"><span class="play" aria-hidden="true"></span><span><b>Simülasyonda dene: şekil hataları</b><small>Hatayı oluştur, sebebini ve çözümünü gör</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
@@ -392,31 +402,28 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <li>Üst kılavuzu alarak üst bıçağı ayarla. Genelde merkezli olur ama bazen ayrı ayar gerekir.</li>
     <li>Kesip kesmediğine bak, gerekirse baskı ver. Sıcak bıçak soğuk çeliğe vurmalı, boşa düşmemeli.</li></ol>
     <div class="box hmi"><b>HMI'DE</b>Kesme pozisyon ayarları: istasyon ok butonları (1 pals = 0.25 mm), kalıp sağ/sol ayar motorları (1 pals = 0.10 mm).</div>
-    <p class="src">Alıştırma uygulamanın Kesme sayfasında.</p>
+    <a class="sim" href="kesme.html"><span class="play" aria-hidden="true"></span><span><b>Simülasyonda dene: kesme istasyonu</b><small>İstasyonu hatveye çek, kalıbı ürüne oturt</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
 <!-- INFO XY -->
 <section class="slide" data-t="Bilgi: kesme X-Y ayarı"><div class="in">
-  <div class="fig"><svg viewBox="0 0 600 400" role="img" aria-label="Kesme istasyonu X ayarı akış yönünde; sağ motor dizmeden önce, sol motor dizmeden sonra">
+  <div class="fig"><svg viewBox="0 0 600 400" role="img" aria-label="Kesme istasyonu SAĞ butonu dizmeden önceye, SOL butonu dizmeye doğru taşır">
     <rect x="20" y="30" width="560" height="10" fill="#55666f"/><rect x="20" y="346" width="560" height="10" fill="#55666f"/>
     <rect x="240" y="60" width="120" height="250" rx="6" fill="url(#stl)"/>
     <g fill="#0d1317"><rect x="252" y="72" width="44" height="38" rx="8"/><rect x="304" y="72" width="44" height="38" rx="8"/><rect x="252" y="118" width="44" height="38" rx="8"/><rect x="304" y="118" width="44" height="38" rx="8"/><rect x="252" y="164" width="44" height="38" rx="8"/><rect x="304" y="164" width="44" height="38" rx="8"/><rect x="252" y="210" width="44" height="38" rx="8"/><rect x="304" y="210" width="44" height="38" rx="8"/><rect x="252" y="256" width="44" height="38" rx="8"/><rect x="304" y="256" width="44" height="38" rx="8"/></g>
-    <rect x="166" y="167" width="60" height="36" rx="5" fill="#212e36" stroke="#8fd8e6"/><text x="196" y="191" class="s" text-anchor="middle" fill="#8fd8e6">SAĞ</text>
-    <rect x="374" y="167" width="60" height="36" rx="5" fill="#212e36" stroke="#8fd8e6"/><text x="404" y="191" class="s" text-anchor="middle" fill="#8fd8e6">SOL</text>
-    <g stroke="#8fd8e6" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"><line x1="196" y1="110" x2="196" y2="158"/><line x1="404" y1="110" x2="404" y2="158"/></g>
-    <text x="150" y="250" class="s" text-anchor="end">dizmeden</text><text x="150" y="268" class="s" text-anchor="end">önce</text>
-    <text x="450" y="250" class="s">dizmeden</text><text x="450" y="268" class="s">sonra</text>
-    <text x="470" y="120" class="h" fill="#8fd8e6">Y</text><text x="490" y="120" class="s">kalıp motoru</text><text x="490" y="138" class="s">0.10 mm/pals</text>
-    <line x1="250" y1="328" x2="350" y2="328" stroke="#f2a531" stroke-width="3" marker-start="url(#aa)" marker-end="url(#aa)"/><text x="236" y="334" class="h a" text-anchor="end">X</text><text x="364" y="334" class="s">istasyon · 0.25 mm/pals</text>
-    <line x1="30" y1="385" x2="130" y2="385" stroke="#8fd8e6" stroke-width="2" marker-end="url(#ar)"/><text x="140" y="390" class="s">levha akış yönü · dizmeye doğru</text>
-  </svg><div class="cap">Üstten görünüş, alt kesme kalıbı. Üst bıçak kalıbının da kendi sol ve sağ motoru vardır.</div></div>
-  <div class="txt"><div class="no">BİLGİ · KESME</div><h2>Kesme X-Y ayarı nasıl yapılır?</h2>
-    <div class="fn"><h3><i style="background:#f2a531"></i>X: istasyon (akış yönü)</h3><p>Ok butonları istasyonu komple, yani üst bıçak ve alt kalıbı birlikte ileri geri taşır. 1 pals = 0.25 mm. Önce bununla istasyon en yakın hatveye çekilir.</p></div>
-    <div class="fn"><h3><i style="background:#8fd8e6"></i>Y: kalıp motorları (akışa dik)</h3><p>Alt ve üst kalıbın her birinde sol ve sağ ayar motoru vardır. 1 pals = 0.10 mm, ±15 mm. İki motor aynı yöne giderse kalıp kayar, ters yöne giderse kalıp döner.</p></div>
-    <ol><li>X ile istasyonu en yakın hatveye çek.</li><li>Alt kalıbın sol/sağ motorlarıyla alt kalıbı ürüne oturt. Sol ve sağ uç farklı kaçıksa kalıp dönmüştür, motorları ters yöne çalıştır.</li><li>Üst kılavuzu alıp üst bıçağı kendi motorlarıyla alt kalıba ortala.</li><li>Test kesimi yap. Kesmeyen kenarda bıçak boşluğa iniyordur; bıçağı o kenarın çeliğine doğru kaydır. Tek bir nokta kesmiyorsa o çeliğin altına A4 kâğıt koy.</li></ol>
-    <div class="box hmi"><b>MOTORLARIN YERİ</b>Akış yönünde dizmeden önceki uçtaki motor SAĞ, dizmeden sonraki uçtaki motor SOL motordur.</div>
-    <p class="src">Alıştırma uygulamanın Kesme sayfasında.</p>
+    <rect x="120" y="167" width="64" height="36" rx="5" fill="#212e36" stroke="#f2a531"/><text x="152" y="191" class="h a" text-anchor="middle">SAĞ</text>
+    <rect x="416" y="167" width="64" height="36" rx="5" fill="#212e36" stroke="#f2a531"/><text x="448" y="191" class="h a" text-anchor="middle">SOL</text>
+    <line x1="226" y1="185" x2="194" y2="185" stroke="#f2a531" stroke-width="3" marker-end="url(#aa)"/><line x1="374" y1="185" x2="406" y2="185" stroke="#f2a531" stroke-width="3" marker-end="url(#aa)"/>
+    <text x="152" y="232" class="s" text-anchor="middle">dizmeden önceye</text><text x="448" y="232" class="s" text-anchor="middle">dizmeye doğru</text>
+    <text x="300" y="334" class="s" text-anchor="middle">istasyon butonları · 1 pals = 0.25 mm</text>
+  </svg><div class="cap">Üstten görünüş, alt kesme kalıbı. SAĞ ve SOL: istasyonu akış yönünde taşıyan butonlar.</div></div>
+  <div class="txt"><div class="no">BİLGİ · KESME</div><h2>Kesme istasyonu ve X-Y ayarı nasıl yapılır?</h2>
+    <div class="fn"><h3><i style="background:#f2a531"></i>İstasyon: SAĞ / SOL (akış yönü)</h3><p>İstasyon butonları üst bıçak ve alt kalıbı birlikte akış yönünde taşır. SAĞ dizmeden önceye, SOL dizmeye doğru götürür. 1 pals = 0.25 mm. Önce bununla istasyon en yakın hatveye çekilir.</p></div>
+    <div class="fn"><h3><i style="background:#8fd8e6"></i>Kalıp X-Y motorları</h3><p>Alt ve üst kalıbın kendi ayar motorları kesme ayar sayfasındaki oklarla çalışır. 1 pals = 0.10 mm, ±15 mm. İki motor aynı yöne giderse kalıp kayar, ters yöne giderse döner.</p></div>
+    <ol><li>SAĞ / SOL butonlarıyla istasyonu en yakın hatveye çek.</li><li>Alt kalıbın ayar motorlarıyla alt kalıbı ürüne oturt. İki uç farklı kaçıksa kalıp dönmüştür, motorları ters yöne çalıştır.</li><li>Üst kılavuzu alıp üst bıçağı kendi motorlarıyla alt kalıba ortala.</li><li>Test kesimi yap. Kesmeyen kenarda bıçak boşluğa iniyordur; bıçağı o kenarın çeliğine doğru kaydır. Tek bir nokta kesmiyorsa o çeliğin altına A4 kâğıt koy.</li></ol>
+    
+    <a class="sim" href="kesme.html"><span class="play" aria-hidden="true"></span><span><b>Simülasyonda dene: kesme X-Y ayarı</b><small>Kaymış kalıbı butonlarla düzelt</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
@@ -482,7 +489,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     <li>1. kademe durmadan yeniden dizmeye başlar.</li></ol>
     <table class="k"><tr><td>1. kademe doğru aralık</td><td>310–340 mm</td></tr><tr><td>2. kademe doğru aralık</td><td>450–490 mm</td></tr></table>
     <div class="box err"><b>SIK HATA</b>Kademe plakasının altında kalan 1. kademe: ürünler geri düşer. Kısa süpürme: yığın yolda kalır, sonraki yığın çarpar.</div>
-    <p class="src">Alıştırma uygulamanın Dizme sayfasında.</p>
+    <a class="sim" href="kesme.html#dizme"><span class="play" aria-hidden="true"></span><span><b>Simülasyonda dene: dizme</b><small>Kademeleri ve süpürmeyi ayarla</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 </div></section>
 
@@ -510,7 +517,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
   <div class="txt"><div class="no">ÖZET</div><h2>Ezberlenecek sayılar</h2>
     <table class="k">
       <tr><td>Kalıp ile zincir kızağı arası</td><td>5 mm / yan</td></tr>
-      <tr><td>Levhanın zincir koluna girdiği</td><td>15 mm / yan</td></tr>
+      <tr><td>Levhanın zincir koluna girdiği</td><td>15 mm / yan (en az 10)</td></tr>
       <tr><td>Giriş gergi</td><td>kalıp + 10 mm</td></tr>
       <tr><td>Levha eni</td><td>kalıp + 40 mm</td></tr>
       <tr><td>Hatve</td><td>o-ringden o-ringe</td></tr>
@@ -521,9 +528,7 @@ svg .a{fill:#f2a531}svg .v{fill:#8fd8e6;font-family:"IBM Plex Mono",monospace}sv
     </table>
   </div>
   <div class="txt">
-    <div class="box q"><b>İNCELEME İÇİN AÇIK SORULAR</b>
-      <ul style="margin:6px 0 0"><li>Levha zincirden kaç mm'nin altında kaçar?</li><li>PET 0.26 mm için hafif bombe kaç mm?</li><li>Baskı fazla mı az mı, neye bakarak anlaşılıyor (tonaj, tork %, iz)?</li><li>Isıtıcı bölgeleri levhanın neresini ısıtıyor?</li></ul>
-    </div>
+    <div class="box err"><b>ALARM VE SINIRLAR</b><ul style="margin:6px 0 0"><li>Levha kola 10 mm'den az girerse zincirden çıkabilir.</li><li>Baskı fazlaysa makine aşırı baskı alarmı verir.</li><li>Levha soğukken şekillendirme açılmaz.</li></ul></div>
     <p class="src">© 2026 Bekir Yenigün · Tüm hakları saklıdır</p>
   </div>
 </div></section>
@@ -574,13 +579,13 @@ function calc(){
   const S=+inS.value||0, g=(S-R)/2;
   $("#rS").textContent=need; $("#rR").textContent=R; $("#rG").textContent=(Math.round(g*10)/10)+"";
   const st=$("#st");
-  if(g<=0){ st.className="status bad"; st.textContent=`Levha ${S} mm, zincir koluna hiç girmiyor. En az ${need} mm levha gerekir.`; }
-  else if(g<GRIP){ st.className="status warn"; st.textContent=`Levha kollara ${Math.round(g*10)/10} mm girer, 15 mm'nin altında. Levha ısınınca zincirden kaçabilir.`; }
+  if(g<10){ st.className="status bad"; st.textContent=g<=0?`Levha ${S} mm, zincir koluna hiç girmiyor. ${need} mm levha gerekir.`:`Levha kollara ${Math.round(g*10)/10} mm girer. 10 mm'nin altında levha zincirden çıkabilir.`; }
+  else if(g<GRIP){ st.className="status warn"; st.textContent=`Levha kollara ${Math.round(g*10)/10} mm girer. Çalışır ama ideal 15 mm'dir.`; }
   else if(g>GRIP){ st.className="status warn"; st.textContent=`Levha kollara ${Math.round(g*10)/10} mm girer. Çalışır ama fazlası her baskıda fire olur.`; }
   else { st.className="status"; st.textContent="Doğru. Levha iki kola 15'er mm girer."; }
   // drawing: mold half-height fixed, grip and gap in fixed pixels scaled to their mm values
   const cy=150, mh=82, gp=14, rp=34, gpx=Math.max(-gp,Math.min(rp,22*g/GRIP));
-  const inner=mh+gp, sh=inner+gpx, col=g<=0?"#ef5d4d":g<GRIP?"#f2c94c":"#e2453a";
+  const inner=mh+gp, sh=inner+gpx, col=g<10?"#ef5d4d":g<GRIP?"#f2c94c":"#e2453a";
   let o=`<rect x="36" y="${cy-inner-rp}" width="470" height="${rp}" fill="#55666f"/><rect x="36" y="${cy+inner}" width="470" height="${rp}" fill="#55666f"/>`;
   o+=`<rect x="20" y="${cy-sh}" width="500" height="${2*sh}" fill="${col}" opacity=".28"/><line x1="20" y1="${cy-sh}" x2="520" y2="${cy-sh}" stroke="${col}" stroke-width="2"/><line x1="20" y1="${cy+sh}" x2="520" y2="${cy+sh}" stroke="${col}" stroke-width="2"/>`;
   for(let x=46;x<506;x+=24) o+=`<circle cx="${x}" cy="${cy-inner-7}" r="2.5" fill="#cfdbe1"/><circle cx="${x}" cy="${cy+inner+7}" r="2.5" fill="#cfdbe1"/>`;
