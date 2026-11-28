@@ -622,6 +622,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#kmodal").hidde
 document.addEventListener("click",e=>{ const v=e.target.closest(".step .v"); if(!v) return; const st=v.closest("[data-k]"); if(st&&!st.closest(".row.lock")) kpOpen(st.dataset.k); });
 function onLang(){ mkEnds(); kRunTxt(); i18nStatic(); drawK(); dPanel(); $("#run").textContent=A.run?L("DURDUR","STOP","إيقاف"):L("BAŞLAT","START","تشغيل"); $("#slow").textContent=A.speed===1?"1x":A.speed===0.25?L("¼ yavaş","¼ slow","¼ بطيء"):L("1/10 yavaş","1/10 slow","1/10 بطيء"); }
 onLang();
+if(location.hash==="#dizme"){ const b=document.querySelector('[data-tab="dizme"]'); if(b) b.click(); }
 </script>
 </body>
 </html>
